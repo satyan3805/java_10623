@@ -1,0 +1,13 @@
+.container {
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center;     /* Centers vertically */
+  height: 100vh;           /* Ensures the container takes the full viewport height */
+}
+
+.center-div {
+  /* Add styling for your div (e.g., width, height, background) */
+  width: 300px;
+  height: 200px;
+  background-color: lightblue;
+}

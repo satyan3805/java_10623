@@ -28,6 +28,7 @@ public class TestServlet extends HttpServlet {
 			System.out.println(request.getParameter("num1"));
 			System.out.println(request.getParameter("num2"));
 		}
+		
 		response.getWriter().append("<!DOCTYPE html>\r\n"
 				+ "<html>\r\n"
 				+ "<head>\r\n"
@@ -46,6 +47,7 @@ public class TestServlet extends HttpServlet {
 				+ "</body>\r\n"
 				+ "</html>");
 		
+		//response.getWriter().append("Result is : "+result);
 	}
 
 
