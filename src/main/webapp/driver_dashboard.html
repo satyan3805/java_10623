@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Driver Dashboard</title>
+
+<style>
+body {font-family:Arial}
+.header {background:#222;color:white;padding:10px}
+.container {padding:20px}
+.card {border:1px solid #ccc;padding:15px;margin-bottom:15px}
+button {padding:8px 12px;margin:3px}
+.accept {background:green;color:white;border:none}
+.reject {background:red;color:white;border:none}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h2>Driver Dashboard</h2>
+<a href="logout">Logout</a>
+</div>
+
+<div class="container">
+
+<h3>Availability</h3>
+
+<form action="updateDriverStatus" method="post">
+
+<select name="status">
+<option value="ONLINE">Online</option>
+<option value="OFFLINE">Offline</option>
+</select>
+
+<button type="submit">Update Status</button>
+
+</form>
+
+<h3>Ride Requests</h3>
+
+<div class="card">
+
+<p>Pickup: Hyderabad</p>
+<p>Drop: Airport</p>
+<p>Booking Time: 9:00 AM</p>
+
+<form action="acceptRide" method="post">
+<input type="hidden" name="bookingId" value="101">
+<button class="accept">Accept</button>
+</form>
+
+<form action="rejectRide" method="post">
+<input type="hidden" name="bookingId" value="101">
+<button class="reject">Reject</button>
+</form>
+
+</div>
+
+<h3>Your Earnings</h3>
+
+<table border="1" width="100%">
+
+<tr>
+<th>Date</th>
+<th>Ride</th>
+<th>Earnings</th>
+</tr>
+
+<tr>
+<td>2026-03-05</td>
+<td>Airport Trip</td>
+<td>₹600</td>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
+```

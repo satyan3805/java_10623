@@ -2,33 +2,61 @@
 <html>
 
 <head>
-	<meta charset="ISO-8859-1">
-	<title>Insert title here</title>
-	<link rel="stylesheet" href="style.css">
+	<title>Hire-A-Driver | Login</title>
+	<style>
+		body {
+			font-family: Arial;
+			background: #f4f4f4;
+		}
+
+		.container {
+			width: 350px;
+			margin: 80px auto;
+			padding: 20px;
+			background: white;
+			border-radius: 5px
+		}
+
+		input {
+			width: 100%;
+			padding: 10px;
+			margin: 8px 0
+		}
+
+		button {
+			width: 100%;
+			padding: 10px;
+			background: #007BFF;
+			color: white;
+			border: none
+		}
+
+		a {
+			text-decoration: none;
+			color: #007BFF
+		}
+	</style>
 </head>
 
 <body>
+
 	<div class="container">
-		<div class="center-div">
-			<h1> Hire A Driver Login</h1>
-			<form action="http://localhost:8082/HireADriver/login" method="post">
-				<table>
-					<tr>
-						<td>Username :</td>
-						<td><input type="text" name="user_name" /></td>
-					</tr>
-					<tr>
-						<td>Password :</td>
-						<td><input type="password" name="password" /></td>
-					</tr>
-					<tr>
-						<td></td>
-						<td><input type="submit" value="Login" /></td>
-					</tr>
-				</table>
-			</form>
-		</div>
+		<h2>Login</h2>
+
+		<form action="login" method="post">
+
+			<label>Email</label>
+			<input type="email" name="email" required>
+
+			<label>Password</label>
+			<input type="password" name="password" required>
+
+			<button type="submit">Login</button>
+		</form>
+		<p>New user? <a href="registration.html">Register</a></p>
+
 	</div>
+
 </body>
 
 </html>

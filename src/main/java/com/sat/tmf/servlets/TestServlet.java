@@ -1,11 +1,14 @@
 package com.sat.tmf.servlets;
 
+import java.io.IOException;
+import java.sql.Connection;
+
+import com.sat.tmf.dao.TestDAO;
+
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
 
 public class TestServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -14,11 +17,19 @@ public class TestServlet extends HttpServlet {
         super();
         // TODO Auto-generated constructor stub
     }
+    
+    @Override
+    public void init() throws ServletException {
+    	super.init();
+    	System.out.println("this is a init @ TestServlet");
+    }
 
     
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
 		System.out.println("This is a doGet of TestServlet");
+		TestDAO dao = new TestDAO();
+		Connection con = dao.getConnection();
 		String op = request.getParameter("op");
 		int result=0;
 		if(null != op && op.equals("add")) {
@@ -48,6 +59,12 @@ public class TestServlet extends HttpServlet {
 				+ "</html>");
 		
 		//response.getWriter().append("Result is : "+result);
+	}
+	
+	@Override
+	public void destroy() {
+		super.destroy();
+		System.out.println("this is a destroy @TestServlet");
 	}
 
 
